@@ -97,6 +97,22 @@ window.Pixel = (() => {
       '.kZHkkkkHZk.', '..kZHHHHZk..', '.ZZZZrrZZZZ.', 'ZZZZZZZZZZZZ'
     ],
 
+    ayla: [
+      '...nnnnnn...', '..nnnnnnnnn.', '.nnnnnnnnnnn', 'gnttttttttng',
+      'gktettttetkg', '.kttttttttkn', '.ggttmmtttkn', '...ktttttk.n',
+      '....kttk...n', '..cccccccc..', '.ccwcccccwc.', '.cccccccccc.'
+    ],
+    sepp: [
+      '............', '...GGGGGG...', '..GGGGGGGG..', '.GGGGGGGGGG.',
+      '..kssssssk..', '..ksessesk..', '..kssssssk..', '..khhhhhhk..',
+      '..khhmmhhk..', '...khhhhk...', '..wwUUUUww..', '.wwwUUUUwww.'
+    ],
+    lag: [
+      '...VVVVVV...', '..VVVVVVVV..', '.VVkkkkkkVV.', '.VkkkcckkkV.',
+      '.VkckkkkgkV.', '.VkckkkkgkV.', '.VkkkggkkkV.', '.VVkkkkkkVV.',
+      '..VVVVVVVV..', '...VrrrrV...', '.VVVVrrVVVV.', 'VVVVVVVVVVVV'
+    ],
+
     /* ---------- Icons ---------- */
     bolt: ['......yy', '.....yy.', '....yy..', '...yyyy.', '..yyyy..', '....yy..', '...yy...', '..yy....'],
     crowd: [
@@ -106,7 +122,11 @@ window.Pixel = (() => {
     trafo: [
       '.gggggggggg.', 'gkkkkkkkkkkg', 'gkyyyykyyyyg', 'gkykkykykkyg', 'gkyyyykyyyyg', 'gkykkykykkyg',
       'gkyyyykyyyyg', 'gkkkkkkkkkkg', '.gggggggggg.', '..r......k..', '..r......k..'
-    ]
+    ],
+    heiz: ['gggggggggg', 'gkkkkkkkkg', 'gkrororokg', 'gkorororkg', 'gkrororokg', 'gkorororkg', 'gkkkkkkkkg', 'gggggggggg', '.g......g.'],
+    fan: ['..gggggg..', '.gkcckkkg.', 'gkkcckkkkg', 'gkkkwwcckg', 'gkcckwwkkg', 'gkkkkcckkg', '.gkkkcckg.', '..gggggg..', '....gg....', '..gggggg..'],
+    spot: ['....gg....', '...g..g...', '.gggggggg.', 'gkkkkkkkyg', 'gkkkkkkyyg', 'gkkkkkkyyg', 'gkkkkkkkyg', '.gggggggg.', '...g..g...', '..gg..gg..'],
+    cool: ['uuuuuuuuuu', 'uwwwwwwwwu', 'uwccwwccwu', 'uwwwwwwwwu', 'uuuuuuuuuu', 'uwwwwwwwwu', 'uwcwwwwcwu', 'uwwwcwwwwu', 'uwwwwwwwwu', 'uuuuuuuuuu']
   };
 
   const AVATARS = ['cap', 'lena', 'afro', 'helm', 'buns', 'shades', 'beanie', 'braids', 'gamer', 'robo'];

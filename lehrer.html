@@ -45,10 +45,13 @@
   <div class="wrap">
     <div class="t-head">
       <h1>WAVEFEST · AUSWERTUNG</h1>
-      <p>Für die Lehrkraft: Wo steht die Klasse bei der Einführung in die Wechselstromtechnik? Die Daten kommen aus der Rangliste (nur Gamertags, keine echten Namen).</p>
+      <p>Für die Lehrkraft: Wo steht die Klasse in der Wechselstromtechnik? Nacht 1: Erzeugung und Kenngrößen. Nacht 2: Blindwiderstände, RL-Reihenschaltung, Leistung. Die Daten kommen aus der Rangliste (nur Gamertags, keine echten Namen).</p>
     </div>
     <div class="controls">
       <label>Klasse <input id="kl" placeholder="z. B. E2EG3" autocomplete="off"></label>
+      <label>Nacht
+        <select id="nacht"><option value="1">Nacht 1 · Die Welle</option><option value="2">Nacht 2 · Lag Attack</option></select>
+      </label>
       <label>Zeitraum
         <select id="per"><option value="day">Heute</option><option value="week" selected>Letzte 7 Tage</option><option value="month">Letzte 30 Tage</option><option value="all">Alles</option></select>
       </label>
@@ -63,7 +66,9 @@
   <script src="js/scope.js"></script>
   <script src="js/stage.js"></script>
   <script src="js/board.js"></script>
+  <script src="js/ac.js"></script>
   <script src="js/tasks.js"></script>
+  <script src="js/tasks2.js"></script>
   <script src="js/lehrer.js"></script>
 </body>
 </html>

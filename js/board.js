@@ -5,7 +5,7 @@ window.Board = (() => {
   const key = String(cfg.SUPABASE_KEY || '');
   const table = cfg.TABLE || 'wavefest_scores';
   const online = !!(url && key);
-  const COLS = 'name,klasse,avatar,score,acts,accuracy,duration_s,created_at';
+  const COLS = 'name,klasse,avatar,score,acts,accuracy,duration_s,created_at,nacht';
 
   function headers(extra = {}) {
     const h = Object.assign({ apikey: key, 'Content-Type': 'application/json' }, extra);
@@ -38,14 +38,15 @@ window.Board = (() => {
     return { ok: true };
   }
 
-  async function list({ klasse = '', since = null, withStats = false, raw = false, limit = 400, local = false } = {}) {
+  async function list({ klasse = '', since = null, withStats = false, raw = false, limit = 400, local = false, nacht = 0 } = {}) {
     let rows;
     if (!online || local) {
-      rows = localAll().filter(r => (!klasse || r.klasse === klasse) && (!since || r.created_at >= since));
+      rows = localAll().filter(r => (!klasse || r.klasse === klasse) && (!since || r.created_at >= since) && (!nacht || (r.nacht || 1) === nacht));
     } else {
       let q = `${url}/rest/v1/${table}?select=${COLS}${withStats ? ',stats' : ''}&order=score.desc&limit=${limit}`;
       if (klasse) q += `&klasse=eq.${encodeURIComponent(klasse)}`;
       if (since) q += `&created_at=gte.${encodeURIComponent(since)}`;
+      if (nacht) q += `&nacht=eq.${nacht | 0}`;
       const r = await fetch(q, { headers: headers() });
       if (!r.ok) throw new Error('Rangliste nicht erreichbar (' + r.status + ')');
       rows = await r.json();

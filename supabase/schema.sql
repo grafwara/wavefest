@@ -13,12 +13,17 @@ create table if not exists public.wavefest_scores (
   acts        smallint not null default 0 check (acts between 0 and 7),
   accuracy    smallint not null default 0 check (accuracy between 0 and 100),
   duration_s  integer  not null default 0 check (duration_s between 0 and 7200),
-  stats       jsonb    not null default '{}'::jsonb check (pg_column_size(stats) < 8000)
+  stats       jsonb    not null default '{}'::jsonb check (pg_column_size(stats) < 8000),
+  nacht       smallint not null default 1 check (nacht between 1 and 2)
 );
+
+-- Nachtrag Nacht 2 (für Tabellen, die vor Nacht 2 angelegt wurden):
+alter table public.wavefest_scores add column if not exists nacht smallint not null default 1 check (nacht between 1 and 2);
 
 create index if not exists wavefest_scores_score_idx        on public.wavefest_scores (score desc);
 create index if not exists wavefest_scores_klasse_score_idx on public.wavefest_scores (klasse, score desc);
 create index if not exists wavefest_scores_created_idx      on public.wavefest_scores (created_at desc);
+create index if not exists wavefest_scores_nacht_score_idx  on public.wavefest_scores (nacht, score desc);
 
 -- Row Level Security: alle dürfen lesen und eintragen, aber niemand darf ändern oder löschen
 -- (Löschen geht nur im Supabase-Dashboard durch dich).

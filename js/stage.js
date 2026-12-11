@@ -5,7 +5,7 @@ window.Stage = (() => {
   const ctx = cv.getContext('2d');
   const PX = 3;
   let W = 0, H = 0, stars = [], crowd = [], tents = [], sparks = [];
-  const st = { level: 0, hype: 70, mode: 'normal', flash: 0, flashCol: '#35f0ff' };
+  const st = { level: 0, hype: 70, mode: 'normal', flash: 0, flashCol: '#35f0ff', villain: 'flatline' };
   const COLS = ['#ff3dbb', '#35f0ff', '#3dff8b', '#ffd23d', '#9b5cff'];
   const rand = (a, b) => a + Math.random() * (b - a);
 
@@ -34,15 +34,15 @@ window.Stage = (() => {
     if (document.hidden || now - last < 33) return;
     last = now;
     const t = (now - t0) / 1000;
-    const lvl = st.level, boss = st.mode === 'boss', win = st.mode === 'win';
+    const lvl = st.level, boss = st.mode === 'boss', win = st.mode === 'win', lagB = boss && st.villain === 'lag';
     const night = Math.min(1, lvl / 3);
     const hor = H * 0.62;
 
     /* Himmel */
     const g = ctx.createLinearGradient(0, 0, 0, hor);
-    g.addColorStop(0, boss ? '#12020a' : '#07031a');
-    g.addColorStop(0.6, boss ? '#3a0716' : lerpCol('#3a1460', '#1a0838', night));
-    g.addColorStop(1, boss ? '#7a0f22' : lerpCol('#ff6a3d', '#4a1a6e', night));
+    g.addColorStop(0, lagB ? '#05021a' : boss ? '#12020a' : '#07031a');
+    g.addColorStop(0.6, lagB ? '#24104a' : boss ? '#3a0716' : lerpCol('#3a1460', '#1a0838', night));
+    g.addColorStop(1, lagB ? '#4a1a7a' : boss ? '#7a0f22' : lerpCol('#ff6a3d', '#4a1a6e', night));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, hor + 1);
 
     /* Sterne */
@@ -121,7 +121,17 @@ window.Stage = (() => {
     for (let y = ly; y < ly + lh; y += 2) ctx.fillRect(lx, y, lw, 1);
     const amp = boss ? 0 : (win ? 1 : lvl / 7);
     const mid = ly + lh / 2;
-    for (let x = 0; x < lw; x++) {
+    if (lagB) {
+      // DJ LAG: ruckelnde Wellen, der Strom (violett) hinkt 90° hinterher
+      const tq = Math.floor(t * 2.2) / 2.2;
+      for (let x = 0; x < lw; x++) {
+        const a = x / lw * Math.PI * 4 - tq * 3;
+        ctx.fillStyle = '#ffd23d'; ctx.fillRect(lx + x, Math.round(mid - Math.sin(a) * lh * 0.32), 1, 2);
+        ctx.fillStyle = '#9b5cff'; ctx.fillRect(lx + x, Math.round(mid - Math.sin(a - Math.PI / 2) * lh * 0.24), 1, 2);
+      }
+      if (Math.floor(t * 1.3) % 3 === 0) { ctx.fillStyle = 'rgba(255,255,255,.75)'; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + Math.floor(t * 8) * Math.PI / 4; ctx.globalAlpha = 0.2 + 0.8 * (k / 8); ctx.fillRect(Math.round(lx + lw / 2 + Math.cos(a) * 6), Math.round(mid + Math.sin(a) * 6), 2, 2); } ctx.globalAlpha = 1; }
+    }
+    for (let x = 0; x < lw && !lagB; x++) {
       let y;
       if (boss) y = mid + (Math.random() < 0.03 ? rand(-6, 6) : 0);
       else y = mid - Math.sin(x / lw * Math.PI * 4 - t * 3) * amp * (lh * 0.38);

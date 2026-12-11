@@ -389,5 +389,5 @@ window.Tasks = (() => {
   FACTS.forEach(f => { LABELS[f.id] = 'Fakt/Fake: ' + f.t + (f.a ? ' (stimmt)' : ' (falsch)'); });
   SORT.forEach(s => { LABELS[s.id] = (s.a === 'L' ? 'Scheitelwert: ' : 'Effektivwert: ') + s.t; });
 
-  return { ACTS: [act1, act2, act3, act4, act5, act6, act7], TOPICS, ERR, LABELS, fmt, rnd, signal, oszi, USS };
+  return { ACTS: [act1, act2, act3, act4, act5, act6, act7], TOPICS, ERR, LABELS, fmt, rnd, signal, oszi, USS, mc, num, game };
 })();
